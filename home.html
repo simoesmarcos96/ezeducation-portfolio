@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | ezEducation</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+  <script>
+    if (!sessionStorage.getItem("ezeducation_token")) {
+      document.body.style.visibility = "hidden";
+      window.location.replace("index.html");
+    }
+  </script>
+  <a class="brand" href="home.html" aria-label="EzEducation, página inicial">
+    <span class="brand-logo-panel">
+      <img src="ezEducation-paginas-informativas/assets/logo-ezeducation.png"
+        alt="Logo EzEducation com mascote de coruja" class="logo-ezeducation">
+    </span>
+  </a>
+
+  <main class="access-page">
+    <section class="form-panel">
+      <div class="login-card">
+        <h1>Bem-vindo(a) ao ezEducation!</h1>
+
+        <p id="mensagem-usuario">Carregando seus dados...</p>
+
+        <!-- Acesso ao Chat -->
+        <a href="chat.html" class="primary-button"
+          style="display: inline-block; text-align: center; text-decoration: none; margin: 12px 0;">
+          Acessar Chat
+        </a>
+
+        <button id="botao-sair" class="primary-button" type="button">
+          Sair da conta
+        </button>
+
+        <hr>
+
+        <hr>
+
+        <nav id="menu-secretaria" hidden>
+          <button type="button" data-painel="dashboard">Dashboard</button>
+          <button type="button" data-painel="area-solicitacoes">Solicitações</button>
+          <button type="button" data-painel="area-mensagens-contato">Contato e Ajuda</button>
+          <button type="button" data-painel="painel-avaliacoes-secretaria">Avaliações</button>
+          <button type="button" data-painel="area-comunicados">Comunicados</button>
+          <button type="button" data-painel="area-avaliacao" hidden>Avaliar o EzEducation</button>
+          <button type="button" data-painel="area-minha-conta">Minha Conta</button>
+
+        </nav>
+
+        <!-- Minha Conta -->
+        <section id="area-minha-conta" class="dashboard">
+          <h2>Minha Conta</h2>
+          <p>Consulte e atualize seus dados pessoais.</p>
+
+          <form id="form-minha-conta">
+
+            <div class="perfil-foto-container">
+              <img id="perfil-foto-preview" alt="Foto de perfil" width="100" height="100"
+                style="display: none; border-radius: 50%; object-fit: cover;">
+
+              <div id="perfil-avatar-inicial" class="avatar-perfil" style="display: none;"></div>
+
+              <label for="perfil-foto">Foto de perfil</label>
+              <input id="perfil-foto" type="file" accept="image/png, image/jpeg, image/webp" style="display: none;">
+
+              <div class="botoes-foto">
+                <label for="perfil-foto" class="botao-escolher-foto">
+                  Escolher arquivo
+                </label>
+
+                <button id="botao-remover-foto" type="button" hidden>
+                  Remover foto
+                </button>
+              </div>
+            </div>
+
+            <label for="perfil-nome">Nome completo</label>
+            <input id="perfil-nome" type="text" maxlength="100" required>
+
+            <label for="perfil-email">E-mail</label>
+            <input id="perfil-email" type="email" readonly>
+
+            <label for="perfil-cpf">CPF</label>
+            <input id="perfil-cpf" type="text" readonly>
+
+            <label for="perfil-tipo">Tipo de usuário</label>
+            <input id="perfil-tipo" type="text" readonly>
+
+            <button class="primary-button" type="submit">
+              Salvar alterações
+            </button>
+          </form>
+
+          <p id="mensagem-perfil" role="status"></p>
+          <hr>
+
+          <h3>Alterar senha</h3>
+          <p>Para sua segurança, informe a senha atual antes de definir uma nova.</p>
+
+          <form id="form-alterar-senha">
+            <label for="senha-atual">Senha atual</label>
+            <input id="senha-atual" type="password" autocomplete="current-password" required>
+
+            <label for="nova-senha">Nova senha</label>
+            <input id="nova-senha" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+
+            <label for="confirmar-nova-senha">Confirmar nova senha</label>
+            <input id="confirmar-nova-senha" type="password" minlength="8" maxlength="72" autocomplete="new-password"
+              required>
+
+            <p>A nova senha deve ter entre 8 e 72 caracteres.</p>
+
+            <button class="primary-button" type="submit">
+              Alterar senha
+            </button>
+          </form>
+
+          <p id="mensagem-alterar-senha" role="status"></p>
+
+          <hr>
+
+          <h3>Preferências de notificações</h3>
+          <p>Escolha como e quando deseja receber notificações do EzEducation.</p>
+
+          <section id="lista-notificacoes">
+            <h3>Minhas notificações</h3>
+            <p id="status-notificacoes">Carregando...</p>
+            <ul id="itens-notificacoes"></ul>
+          </section>
+
+          <form id="form-notificacoes">
+            <label for="notificacao-canal">Canal de notificação</label>
+            <select id="notificacao-canal" required>
+              <option value="app">Pelo sistema</option>
+              <option value="email">E-mail</option>
+            </select>
+
+            <label for="notificacao-frequencia">Frequência</label>
+            <select id="notificacao-frequencia" required>
+              <option value="evento">A cada evento</option>
+              <option value="diaria">Resumo diário</option>
+            </select>
+
+            <button class="primary-button" type="submit">
+              Salvar preferências
+            </button>
+          </form>
+
+          <p id="mensagem-notificacoes" role="status"></p>
+
+          <hr>
+
+          <h3>Preferências de acessibilidade</h3>
+          <p>Personalize a aparência do EzEducation para facilitar a leitura.</p>
+
+          <div id="preferencias-acessibilidade">
+            <label for="tema-interface">Tema da interface</label>
+            <select id="tema-interface">
+              <option value="claro">Modo claro</option>
+              <option value="escuro">Modo escuro</option>
+            </select>
+
+            <label for="tamanho-fonte">Tamanho da fonte</label>
+            <select id="tamanho-fonte">
+              <option value="normal">Normal</option>
+              <option value="grande">Grande</option>
+              <option value="muito-grande">Muito grande</option>
+            </select>
+          </div>
+
+          <hr>
+
+          <div class="exclusao-conta">
+            <h3>Desativar minha conta</h3>
+            <p>Ao desativar sua conta, você perderá o acesso ao EzEducation.</p>
+
+            <button id="botao-excluir-conta" class="botao-excluir-conta" type="button">
+              Desativar minha conta
+            </button>
+
+            <button id="botao-excluir-definitivamente" type="button" class="botao-excluir-conta">
+              Excluir conta definitivamente
+            </button>
+
+            <p id="mensagem-exclusao-conta" role="status"></p>
+          </div>
+
+          <dialog id="modal-desativar-conta" class="modal-desativar-conta">
+            <h3>Confirmar desativação</h3>
+
+            <p>Você perderá o acesso à sua conta. Seus dados permanecerão armazenados.</p>
+
+            <label for="confirmacao-desativacao">Digite EXCLUIR para confirmar:</label>
+            <input id="confirmacao-desativacao" type="text" autocomplete="off">
+
+            <div id="escolha-metodo-desativacao" hidden>
+              <label for="metodo-desativacao">Como deseja confirmar sua identidade?</label>
+
+              <select id="metodo-desativacao">
+                <option value="senha">Senha atual</option>
+                <option value="google">Conta Google</option>
+              </select>
+            </div>
+
+            <div id="confirmacao-senha" hidden>
+              <label for="senha-desativacao">Senha atual</label>
+              <input id="senha-desativacao" type="password" autocomplete="current-password">
+            </div>
+
+            <div id="confirmacao-google" hidden>
+              <p>Confirme sua identidade com o Google:</p>
+              <div id="google-desativacao"></div>
+            </div>
+
+            <p id="erro-desativacao" role="alert"></p>
+
+            <div class="acoes-desativacao">
+              <button id="cancelar-desativacao" type="button">Cancelar</button>
+              <button id="confirmar-desativacao" type="button" class="botao-excluir-conta">
+                Confirmar desativação
+              </button>
+            </div>
+          </dialog>
+
+        </section>
+
+        <hr>
+        <section id="dashboard" class="dashboard" hidden>
+          <h2>Dashboard da Secretaria</h2>
+          <p>Visão geral das solicitações registradas no sistema.</p>
+
+          <div class="indicadores">
+            <div class="indicador">
+              <p>Total</p>
+              <strong id="total-solicitacoes">0</strong>
+            </div>
+
+            <div class="indicador">
+              <p>Abertas</p>
+              <strong id="total-abertas">0</strong>
+            </div>
+
+            <div class="indicador">
+              <p>Em andamento</p>
+              <strong id="total-andamento">0</strong>
+            </div>
+
+            <div class="indicador">
+              <p>Concluídas</p>
+              <strong id="total-concluidas">0</strong>
+            </div>
+
+            <div class="indicador">
+              <p>Canceladas</p>
+              <strong id="total-canceladas">0</strong>
+            </div>
+          </div>
+
+          <h3>Solicitações por status</h3>
+          <div id="grafico-status">
+            <p>Carregando indicadores...</p>
+          </div>
+
+          <button id="exportar-pdf" class="primary-button" type="button">
+            Exportar relatório em PDF
+          </button>
+
+          <button id="exportar-excel" class="primary-button" type="button">
+            Exportar relatório em Excel
+          </button>
+
+          <hr>
+        </section>
+
+        <!-- Mensagens de Contato e Ajuda — Secretaria -->
+        <section id="area-mensagens-contato" hidden>
+          <hr>
+          <h2>Mensagens de Contato e Ajuda</h2>
+          <p>Mensagens enviadas pelos usuários e visitantes.</p>
+
+          <div id="lista-mensagens-contato">
+            <p>Carregando mensagens...</p>
+          </div>
+        </section>
+
+        <section id="area-solicitacoes">
+          <h2 id="titulo-area-solicitacoes">Minhas solicitações</h2>
+          <p id="descricao-area-solicitacoes">
+            Registre e acompanhe suas solicitações à escola.
+          </p>
+
+          <form id="form-solicitacao">
+            <label for="titulo-solicitacao">Título</label>
+            <input id="titulo-solicitacao" name="titulo" type="text" maxlength="150" required>
+
+            <label for="descricao-solicitacao">Descrição</label>
+            <textarea id="descricao-solicitacao" name="descricao" rows="4" required></textarea>
+
+            <button class="primary-button" type="submit">
+              Registrar solicitação
+            </button>
+          </form>
+
+          <p id="mensagem-solicitacao" role="status"></p>
+
+          <h3 id="titulo-lista-solicitacoes">Solicitações registradas</h3>
+
+          <div class="busca-solicitacoes">
+            <label for="buscar-solicitacao">
+              Pesquisar solicitações por título
+            </label>
+            <input type="search" id="buscar-solicitacao" placeholder="Digite o título da solicitação"
+              autocomplete="off">
+          </div>
+
+          <div class="filtro-solicitacoes">
+            <label for="filtrar-status">Filtrar por status</label>
+            <select id="filtrar-status">
+              <option value="todos">Todos os status</option>
+              <option value="aberta">Aberta</option>
+              <option value="em_andamento">Em andamento</option>
+              <option value="concluida">Concluída</option>
+              <option value="cancelada">Cancelada</option>
+            </select>
+          </div>
+          <div class="ordenacao-solicitacoes">
+            <label for="ordenar-solicitacoes">Ordenar solicitações</label>
+            <select id="ordenar-solicitacoes">
+              <option value="recentes">Mais recentes primeiro</option>
+              <option value="antigas">Mais antigas primeiro</option>
+            </select>
+          </div>
+          <div id="lista-solicitacoes">
+            <p>Carregando solicitações...</p>
+          </div>
+
+          <div id="paginacao-solicitacoes" hidden>
+            <button id="pagina-anterior" class="primary-button" type="button">
+              Anterior
+            </button>
+
+            <span id="informacao-pagina"></span>
+
+            <button id="proxima-pagina" class="primary-button" type="button">
+              Próxima
+            </button>
+          </div>
+        </section>
+        <hr>
+
+        <!-- Avaliação do EzEducation -->
+        <section id="area-avaliacao" class="dashboard" hidden>
+          <h2>Avalie o EzEducation</h2>
+          <p>Sua opinião nos ajuda a melhorar o sistema.</p>
+
+          <form id="form-avaliacao">
+            <label for="avaliacao-estrelas">Sua avaliação</label>
+
+            <div id="estrelas-interativas" role="group" aria-label="Avaliação de 1 a 5 estrelas">
+              <button type="button" data-estrela="1" aria-label="1 estrela">☆</button>
+              <button type="button" data-estrela="2" aria-label="2 estrelas">☆</button>
+              <button type="button" data-estrela="3" aria-label="3 estrelas">☆</button>
+              <button type="button" data-estrela="4" aria-label="4 estrelas">☆</button>
+              <button type="button" data-estrela="5" aria-label="5 estrelas">☆</button>
+            </div>
+
+            <input type="hidden" id="avaliacao-estrelas" value="">
+
+            <label for="avaliacao-comentario">Comentário (opcional)</label>
+
+            <textarea id="avaliacao-comentario" rows="4" maxlength="1000"
+              placeholder="Conte sua experiência com o EzEducation"></textarea>
+
+            <button class="primary-button" type="submit">
+              Salvar avaliação
+            </button>
+          </form>
+
+          <p id="mensagem-avaliacao" role="status"></p>
+        </section>
+
+        <!-- Painel de avaliações — somente secretaria -->
+        <section id="painel-avaliacoes-secretaria" class="dashboard" style="display: none;">
+
+          <h2>Avaliações dos usuários</h2>
+          <p>Confira a opinião dos usuários sobre o EzEducation.</p>
+
+          <div class="dashboard-stats">
+            <div>
+              <h3>Total de avaliações</h3>
+              <p id="total-avaliacoes">0</p>
+            </div>
+
+            <div>
+              <h3>Média geral</h3>
+              <p id="media-avaliacoes">0 / 5 ⭐</p>
+            </div>
+          </div>
+
+          <h3>Comentários recebidos</h3>
+          <div id="lista-avaliacoes">
+            <p>Carregando avaliações...</p>
+          </div>
+
+        </section>
+
+        <hr>
+
+        <section id="area-comunicados">
+          <h2>Comunicados Escolares</h2>
+          <p>Acompanhe os avisos e informações da escola.</p>
+
+          <!-- Formulário exclusivo da Secretaria -->
+          <form id="form-comunicado" hidden>
+            <h3>Publicar novo comunicado</h3>
+
+            <label for="titulo-comunicado">Título</label>
+            <input id="titulo-comunicado" type="text" maxlength="255" required>
+
+            <label for="mensagem-comunicado">Mensagem</label>
+            <textarea id="mensagem-comunicado" rows="4" required></textarea>
+
+            <button class="primary-button" type="submit">
+              Publicar comunicado
+            </button>
+          </form>
+
+          <p id="resultado-comunicado" role="status"></p>
+
+          <h3>Últimos comunicados</h3>
+
+          <div id="lista-comunicados">
+            <p>Carregando comunicados...</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+
+  <footer style="
+  text-align: center;
+  padding: 24px 16px;
+  background-color: #0B2242;
+  color: white;
+">
+    <nav aria-label="Páginas informativas"
+      style="display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;">
+
+      <a href="ezEducation-paginas-informativas/sobre.html" style="color: #F7AC23;">Sobre</a>
+
+      <a href="ezEducation-paginas-informativas/faq.html" style="color: #F7AC23;">FAQ</a>
+
+      <a href="ezEducation-paginas-informativas/contato.html" style="color: #F7AC23;">Contato e ajuda</a>
+
+      <a href="ezEducation-paginas-informativas/privacidade.html" style="color: #F7AC23;">Privacidade</a>
+
+      <a href="ezEducation-paginas-informativas/termos.html" style="color: #F7AC23;">Termos de Uso</a>
+
+    </nav>
+
+    <p style="margin: 0;">© 2026 ezEducation</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/home-auth.js"></script>
+  <script src="js/home-acessibilidade.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/home-perfil.js"></script>
+  <script src="js/home-interface.js"></script>
+  <script src="js/home-dashboard.js"></script>
+  <script src="js/home-solicitacoes.js"></script>
+  <script src="js/home-notificacoes.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/home-avaliacoes.js"></script>
+  <script src="js/home-comunicados.js"></script>
+  <script src="js/home-contato.js"></script>
+  <script src="js/home-relatorios.js"></script>
+</body>
+
+</html>

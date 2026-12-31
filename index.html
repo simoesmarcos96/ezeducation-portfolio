@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="ezEducation — Informação clara. Comunicação simples.">
+
+  <title>Acessar | ezEducation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <main class="access-page">
+
+    <section class="brand-panel" aria-label="Apresentação da ezEducation">
+
+      <!-- Logo oficial da ezEducation -->
+      <a class="brand" href="index.html" aria-label="ezEducation, página inicial">
+        <span class="brand-logo-panel">
+          <img src="ezEducation-paginas-informativas/assets/logo-ezeducation.png"
+            alt="Logo EzEducation com mascote de coruja" class="brand-logo">
+        </span>
+      </a>
+
+      <div class="brand-content">
+
+        <span class="eyebrow">EDUCAÇÃO CONECTADA</span>
+
+        <h1>
+          Simplificando a comunicação entre
+          <span>escola, família e aluno.</span>
+        </h1>
+
+        <p>
+          Uma experiência mais simples para acompanhar a vida escolar,
+          compartilhar informações e aproximar pessoas.
+        </p>
+
+        <div class="brand-message">
+          <span class="message-mark" aria-hidden="true">“</span>
+
+          <p>
+            Informação clara. Comunicação simples.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="panel-footer">
+        Conectando pessoas, facilitando a rotina escolar.
+      </p>
+
+    </section>
+
+
+    <!-- PAINEL DE LOGIN -->
+
+    <section class="form-panel" aria-labelledby="login-title">
+
+      <div class="login-card">
+
+        <!-- Marca usada na versão mobile -->
+        <div class="mobile-brand">
+          <span class="brand-symbol" aria-hidden="true">e</span>
+          <span>ezEducation</span>
+        </div>
+
+
+        <div class="form-heading">
+
+          <span class="eyebrow">
+            BEM-VINDO(A) DE VOLTA
+          </span>
+
+          <h2 id="login-title">
+            Acesse sua conta
+          </h2>
+
+          <p>
+            Entre para acompanhar sua jornada escolar.
+          </p>
+
+        </div>
+
+
+        <!-- FORMULÁRIO DE LOGIN -->
+
+        <form id="login-form" onsubmit="return false;">
+
+          <div class="form-group">
+
+            <label for="email">
+              E-mail
+            </label>
+
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <div class="label-row">
+
+              <label for="password">
+                Senha
+              </label>
+
+              <a href="recuperar-senha.html" class="text-link" id="forgot-link">
+                Esqueci minha senha
+              </a>
+
+            </div>
+
+
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" placeholder="Digite sua senha"
+                autocomplete="current-password" required>
+
+              <button type="button" class="toggle-password" data-target="password" aria-label="Mostrar senha">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+
+
+          <button type="submit" class="primary-button">
+            Entrar na plataforma
+            <span aria-hidden="true">→</span>
+          </button>
+
+
+          <p class="form-feedback" id="form-feedback" role="status"></p>
+
+        </form>
+
+
+        <div class="separator">
+          <span>ou</span>
+        </div>
+
+        <div id="google-login"></div>
+
+        <p class="signup-prompt">
+
+          Ainda não tem uma conta?
+
+          <a href="cadastro.html" class="text-link">
+            Criar conta
+          </a>
+
+        </p>
+
+
+        <p class="security-note">
+          Seus dados devem ser tratados com segurança e privacidade.
+        </p>
+
+      </div>
+
+
+      <footer class="page-footer">
+
+        <span>
+          © 2026 ezEducation
+        </span>
+
+        <span>
+          Feito para aproximar.
+        </span>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <script src="js/login.js"></script>
+  <script src="js/google-login.js"></script>
+  <footer style="
+  text-align: center;
+  padding: 20px;
+  background-color: #0B2242;
+  color: white;
+">
+
+    <nav aria-label="Páginas informativas" style="margin-bottom: 15px;">
+      <a href="ezEducation-paginas-informativas/sobre.html" style="color: #F7AC23;">Sobre</a> |
+      <a href="ezEducation-paginas-informativas/faq.html" style="color: #F7AC23;">FAQ</a> |
+      <a href="ezEducation-paginas-informativas/contato.html" style="color: #F7AC23;">Contato e ajuda</a> |
+      <a href="ezEducation-paginas-informativas/privacidade.html" style="color: #F7AC23;">Privacidade</a> |
+      <a href="ezEducation-paginas-informativas/termos.html" style="color: #F7AC23;">Termos de Uso</a>
+    </nav>
+
+    <p>Entre em contato com o EzEducation</p>
+
+    <a href="mailto:contato@example.invalid" style="color: #F7AC23; text-decoration: none;">
+      contato@example.invalid
+    </a>
+  </footer>
+</body>
+
+</html>
+```

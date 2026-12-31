@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Segurança | EzEducation</title>
+    <link rel="stylesheet" href="css/verificacao.css">
+
+</head>
+
+<body>
+    <main class="container">
+        <div class="logo">
+            <a href="index.html" aria-label="EzEducation, voltar ao login">
+                <span class="brand-logo-panel">
+                    <img src="ezEducation-paginas-informativas/assets/logo-ezeducation.png"
+                        alt="Logo EzEducation com mascote de coruja">
+                </span>
+            </a>
+        </div>
+
+        <div class="icone" aria-hidden="true">🔐</div>
+
+        <h1>Verificação de segurança</h1>
+
+        <p class="descricao">
+            Para proteger sua conta, informe o código de verificação
+            enviado ao seu e-mail cadastrado.
+        </p>
+
+        <form id="formVerificacao">
+            <div class="campo">
+                <label for="codigo">Código de verificação</label>
+
+                <input type="text" id="codigo" name="codigo" placeholder="000000" inputmode="numeric"
+                    autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-describedby="mensagem" required>
+            </div>
+
+            <button type="submit" id="botaoConfirmar">
+                Confirmar código
+            </button>
+
+            <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+            <div class="area-reenvio">
+                <p>Não recebeu o código?</p>
+
+                <button type="button" id="botaoReenviar" disabled>
+                    Reenviar código (60s)
+                </button>
+            </div>
+        </form>
+
+        <div class="rodape">
+            <a href="index.html">Voltar para o login</a>
+        </div>
+    </main>
+
+    <footer style="
+  text-align: center;
+  padding: 20px;
+  background-color: #0B2242;
+  color: white;
+">
+        <nav aria-label="Páginas informativas" style="margin-bottom: 15px;">
+            <a href="ezEducation-paginas-informativas/sobre.html" style="color: #F7AC23;">Sobre</a> |
+            <a href="ezEducation-paginas-informativas/faq.html" style="color: #F7AC23;">FAQ</a> |
+            <a href="ezEducation-paginas-informativas/contato.html" style="color: #F7AC23;">Contato e ajuda</a> |
+            <a href="ezEducation-paginas-informativas/privacidade.html" style="color: #F7AC23;">Privacidade</a> |
+            <a href="ezEducation-paginas-informativas/termos.html" style="color: #F7AC23;">Termos de Uso</a>
+        </nav>
+
+        <p>Entre em contato com o EzEducation</p>
+
+        <a href="mailto:contato@example.invalid" style="color: #F7AC23; text-decoration: none;">
+            contato@example.invalid
+        </a>
+    </footer>
+
+    <script src="js/verificacao.js"></script>
+
+</body>
+
+</html>

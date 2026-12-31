@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Recupere o acesso à sua conta ezEducation.">
+
+  <title>Recuperar senha | ezEducation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="access-page">
+
+    <section class="brand-panel" aria-label="Apresentação da ezEducation">
+      <a class="brand" href="index.html" aria-label="ezEducation, página inicial">
+        <span class="brand-logo-panel">
+          <img src="ezEducation-paginas-informativas/assets/logo-ezeducation.png"
+            alt="Logo EzEducation com mascote de coruja" class="brand-logo">
+        </span>
+      </a>
+
+      <div class="brand-content">
+        <span class="eyebrow">ESTAMOS AQUI PARA AJUDAR</span>
+
+        <h1>
+          Recuperar seu acesso
+          <span>pode ser simples.</span>
+        </h1>
+
+        <p>
+          Siga as instruções para recuperar o acesso à sua conta
+          e continuar acompanhando a rotina escolar.
+        </p>
+
+        <div class="brand-message">
+          <span class="message-mark" aria-hidden="true">“</span>
+          <p>Informação clara. Comunicação simples.</p>
+        </div>
+      </div>
+
+      <p class="panel-footer">
+        Conectando pessoas, facilitando a rotina escolar.
+      </p>
+    </section>
+
+    <section class="form-panel" aria-labelledby="recovery-title">
+      <div class="login-card">
+
+        <div class="mobile-brand">
+          <span class="brand-symbol" aria-hidden="true">e</span>
+          <span>ezEducation</span>
+        </div>
+
+        <div class="form-heading">
+          <span class="eyebrow">RECUPERAÇÃO DE CONTA</span>
+          <h2 id="recovery-title">Esqueceu sua senha?</h2>
+          <p>
+            Informe seu e-mail cadastrado para solicitar
+            as instruções de recuperação.
+          </p>
+        </div>
+
+
+        <form id="recovery-form">
+          <div class="form-group">
+            <label for="recovery-email">E-mail cadastrado</label>
+            <input type="email" id="recovery-email" name="email" placeholder="voce@exemplo.com" autocomplete="email"
+              required>
+          </div>
+
+          <button type="submit" id="request-code-button" class="primary-button" formnovalidate>
+            Solicitar código de recuperação →
+          </button>
+
+          <div id="reset-fields" hidden>
+            <div class="form-group">
+              <label for="recovery-code">Código recebido por e-mail</label>
+              <input type="text" id="recovery-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+            </div>
+
+            <div class="form-group">
+              <label for="new-password">Nova senha</label>
+
+              <div class="password-wrapper">
+                <input type="password" id="new-password" minlength="8" autocomplete="new-password">
+
+                <button type="button" class="toggle-password" data-target="new-password" aria-label="Mostrar senha">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="reset-password-button" class="primary-button">
+              Redefinir senha →
+            </button>
+          </div>
+
+          <p class="form-feedback" id="recovery-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+
+        <p class="signup-prompt">
+          Lembrou sua senha?
+          <a href="index.html" class="text-link">Voltar ao login</a>
+        </p>
+
+        <p class="security-note">
+          A recuperação real será processada com segurança pelo servidor.
+        </p>
+
+      </div>
+
+      <footer class="page-footer">
+        <span>© 2026 ezEducation</span>
+        <span>Feito para aproximar.</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <footer style="
+    text-align: center;
+    padding: 20px;
+    background-color: #0B2242;
+    color: white;
+  ">
+
+    <nav aria-label="Páginas informativas" style="margin-bottom: 15px;">
+      <a href="ezEducation-paginas-informativas/sobre.html" style="color: #F7AC23;">Sobre</a> |
+      <a href="ezEducation-paginas-informativas/faq.html" style="color: #F7AC23;">FAQ</a> |
+      <a href="ezEducation-paginas-informativas/contato.html" style="color: #F7AC23;">Contato e ajuda</a> |
+      <a href="ezEducation-paginas-informativas/privacidade.html" style="color: #F7AC23;">Privacidade</a> |
+      <a href="ezEducation-paginas-informativas/termos.html" style="color: #F7AC23;">Termos de Uso</a>
+    </nav>
+
+    <p>Entre em contato com o EzEducation</p>
+
+    <a href="mailto:contato@example.invalid" style="color: #F7AC23; text-decoration: none;">
+      contato@example.invalid
+    </a>
+
+  </footer>
+
+  <script src="js/recuperar-senha.js"></script>
+</body>
+
+</html>

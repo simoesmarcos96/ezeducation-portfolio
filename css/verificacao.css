@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f3f6fc;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(30, 60, 100, 0.10);
+    text-align: center;
+}
+
+.logo {
+    color: #2878d0;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 32px;
+}
+
+.icone {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f1ff;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+h1 {
+    color: #1d2b43;
+    font-size: 25px;
+    margin-bottom: 14px;
+}
+
+.descricao {
+    color: #68758a;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.campo {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #29374d;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d5ddeb;
+    border-radius: 9px;
+    outline: none;
+    font-size: 22px;
+    letter-spacing: 8px;
+    text-align: center;
+}
+
+input:focus {
+    border-color: #2878d0;
+    box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1d60ad;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensagem {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.erro {
+    color: #c0392b;
+}
+
+.sucesso {
+    color: #21854a;
+}
+
+.rodape {
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.rodape a {
+    color: #2878d0;
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 32px 22px;
+    }
+}
+
+.logo img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    align-items: center;
+}
+
+main.container {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+body>footer {
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Área de reenvio do código */
+.area-reenvio {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.area-reenvio p {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #404040;
+}
+
+#botaoReenviar {
+    background: none;
+    border: none;
+    padding: 4px;
+    color: #0B2242;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    display: inline-block;
+    width: auto;
+    max-width: max-content;
+    align-self: center;
+}
+
+#botaoReenviar:hover:not(:disabled) {
+    color: #F7AC23;
+}
+
+#botaoReenviar:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

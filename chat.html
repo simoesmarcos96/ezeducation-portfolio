@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2242">
+  <title>Chat | ezEducation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#" aria-label="ezEducation - início">
+        <img src="images/logo-ezeducation.png" alt="ezEducation">
+      </a>
+
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav class="main-nav">
+        <a class="nav-link" href="home.html" data-nav="home">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <path d="m3 10 9-7 9 7" />
+              <path d="M5.5 9v11h13V9" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg></span><span>Início</span>
+        </a>
+        <a class="nav-link active" href="chat.html" data-nav="chat" aria-current="page">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.2A7.5 7.5 0 1 1 20 11.5Z" />
+            </svg></span><span>Chat</span><span class="active-dot"></span>
+        </a>
+        <a class="nav-link" href="home.html" data-nav="profile">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+            </svg></span><span>Meu perfil</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="ezEducation-paginas-informativas/faq.html" class="help-card"
+          style="text-decoration: none; color: inherit;">
+          <div class="help-icon">?</div>
+          <strong>Precisa de ajuda?</strong>
+          <span>Estamos aqui para ajudar.</span>
+        </a>
+
+        <button class="nav-link logout-button" id="logoutButton" type="button">
+          <span class="nav-icon">↪</span>
+          <span>Sair da conta</span>
+        </button>
+
+        <div class="sidebar-footer">© 2026 ezEducation</div>
+      </div>
+    </aside>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">COMUNIDADE ESCOLAR</div>
+          <h1>Mensagens</h1>
+        </div>
+        <div class="topbar-user">
+          <div class="user-copy"><strong id="currentUserName">Olá!</strong><span>Bem-vindo(a) de volta</span></div>
+          <div class="avatar avatar-user" id="currentUserAvatar">?</div>
+        </div>
+      </header>
+
+      <section class="messaging-layout" aria-label="Área de mensagens">
+        <section class="conversations-panel" id="conversationsPanel">
+          <div class="panel-heading">
+            <div>
+              <h2>Conversas</h2>
+              <p>Fale com a comunidade escolar</p>
+            </div>
+            <span class="conversation-count" id="conversationCount">0</span>
+
+            <button type="button" id="newConversationButton" class="filter-chip"
+              style="margin-left: 8px; cursor: pointer;">
+              + Nova conversa
+            </button>
+
+          </div>
+
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="searchInput" placeholder="Buscar conversa..." autocomplete="off"
+              aria-label="Buscar conversa">
+            <kbd>⌘ K</kbd>
+          </label>
+
+          <div class="filter-row">
+            <button class="filter-chip selected" type="button" data-filter="all">Todas</button>
+            <button class="filter-chip" type="button" data-filter="unread">Não lidas</button>
+          </div>
+
+          <!-- Pesquisa para iniciar novas conversas -->
+          <div id="newConversationPanel" class="new-conversation-panel hidden">
+            <label for="newConversationSearch">Iniciar nova conversa</label>
+
+            <div class="new-conversation-search">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="newConversationSearch" placeholder="Digite o nome do contato..."
+                autocomplete="off" maxlength="100">
+              <button type="button" id="closeNewConversation" aria-label="Fechar pesquisa">✕</button>
+            </div>
+
+            <div id="newConversationResults" class="new-conversation-results" aria-live="polite">
+              Digite pelo menos 2 letras para pesquisar.
+            </div>
+          </div>
+
+          <div class="conversation-list" id="conversationList" aria-live="polite">
+            <div class="list-loading"><span class="spinner"></span>Carregando conversas...</div>
+          </div>
+          <div class="panel-note"><span class="online-dot"></span> Sua comunicação em um só lugar</div>
+        </section>
+
+        <section class="chat-panel" id="chatPanel">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration">
+              <div class="illustration-glow"></div>
+              <img src="images/mascote-ezeducation.png" alt="Mascote coruja da ezEducation">
+            </div>
+            <span class="empty-kicker">CONEXÕES QUE ENSINAM</span>
+            <h2>Boas conversas começam aqui!</h2>
+            <p>Selecione uma conversa ao lado para trocar mensagens com a comunidade escolar.</p>
+            <div class="empty-tip"><span>✦</span> Mais proximidade, informação e colaboração.</div>
+          </div>
+
+          <div class="conversation-view hidden" id="conversationView">
+            <header class="chat-header">
+              <button class="back-button" id="backButton" type="button" aria-label="Voltar para conversas">←</button>
+              <div class="avatar chat-avatar" id="chatAvatar">M</div>
+              <div class="contact-info">
+                <strong id="chatContactName">Contato</strong>
+                <span><i class="status-dot"></i><span id="chatContactRole">Comunidade escolar</span></span>
+              </div>
+            </header>
+
+            <div class="message-area" id="messageArea" aria-live="polite">
+              <div class="message-loading"><span class="spinner"></span>Carregando mensagens...</div>
+            </div>
+
+            <form class="composer" id="messageForm">
+              <div class="composer-inner">
+                <textarea id="messageInput" rows="1" placeholder="Escreva sua mensagem..."
+                  aria-label="Escreva sua mensagem" maxlength="4000"></textarea>
+                <div class="composer-actions">
+                  <span class="enter-hint">Enter para enviar · Shift + Enter para pular linha</span>
+                  <button class="send-button" id="sendButton" type="submit" aria-label="Enviar mensagem">
+                    <span>Enviar</span><span class="send-arrow">➤</span>
+                  </button>
+                </div>
+              </div>
+              <div class="composer-status" id="composerStatus" role="status"></div>
+            </form>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/chat-api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Crie sua conta na ezEducation e aproxime-se da rotina escolar.">
+
+  <title>Criar conta | ezEducation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <main class="access-page">
+
+    <section class="brand-panel" aria-label="Apresentação da ezEducation">
+      <a class="brand" href="index.html" aria-label="ezEducation, página inicial">
+        <span class="brand-logo-panel">
+          <img src="ezEducation-paginas-informativas/assets/logo-ezeducation.png"
+            alt="Logo EzEducation com mascote de coruja" class="brand-logo">
+        </span>
+      </a>
+
+      <div class="brand-content">
+        <span class="eyebrow">FAÇA PARTE</span>
+
+        <h1>
+          Sua comunidade escolar,
+          <span>mais próxima do que nunca.</span>
+        </h1>
+
+        <p>
+          Crie sua conta para ter uma experiência mais simples,
+          organizada e conectada com a vida escolar.
+        </p>
+
+        <div class="brand-message">
+          <span class="message-mark" aria-hidden="true">“</span>
+          <p>Informação clara. Comunicação simples.</p>
+        </div>
+      </div>
+
+      <p class="panel-footer">
+        Conectando pessoas, facilitando a rotina escolar.
+      </p>
+    </section>
+
+    <section class="form-panel" aria-labelledby="register-title">
+      <div class="login-card">
+
+        <div class="mobile-brand">
+          <span class="brand-symbol" aria-hidden="true">e</span>
+          <span>ezEducation</span>
+        </div>
+
+        <div class="form-heading">
+          <span class="eyebrow">COMECE POR AQUI</span>
+          <h2 id="register-title">Crie sua conta</h2>
+          <p>Preencha os dados para iniciar seu cadastro.</p>
+        </div>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label for="name">Nome completo</label>
+            <input type="text" id="name" name="name" placeholder="Digite seu nome completo" autocomplete="name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="register-email">E-mail</label>
+            <input type="email" id="register-email" name="email" placeholder="voce@exemplo.com" autocomplete="email"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="register-cpf">CPF</label>
+            <input type="text" id="register-cpf" name="cpf" placeholder="000.000.000-00" maxlength="14"
+              inputmode="numeric" autocomplete="off" required>
+          </div>
+
+          <div class="form-group">
+            <label for="role">Como você utilizará a plataforma?</label>
+            <select id="role" name="role" autocomplete="off" required>
+              <option value="" selected disabled>
+                Selecione seu perfil
+              </option>
+              <option value="responsavel">Responsável</option>
+              <option value="aluno">Aluno(a)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">Criar senha</label>
+
+            <div class="password-wrapper">
+              <input type="password" id="register-password" name="password" placeholder="Crie uma senha forte"
+                autocomplete="new-password" minlength="8" required aria-describedby="password-help">
+
+              <button type="button" class="toggle-password" data-target="register-password" aria-label="Mostrar senha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="field-help" id="password-help">
+              Use pelo menos 8 caracteres, incluindo letras e números.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirmar senha</label>
+
+            <div class="password-wrapper">
+              <input type="password" id="confirm-password" name="confirmPassword" placeholder="Digite a senha novamente"
+                autocomplete="new-password" minlength="8" required>
+
+              <button type="button" class="toggle-password" data-target="confirm-password" aria-label="Mostrar senha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="terms-option">
+            <input type="checkbox" id="accept-terms" name="acceptTerms" required>
+            <span>
+              Li e concordo com os
+
+              <a href="ezEducation-paginas-informativas/termos.html" class="text-link" target="_blank"
+                rel="noopener noreferrer">termos de uso</a>
+              e a
+              <a href="ezEducation-paginas-informativas/privacidade.html" class="text-link" target="_blank"
+                rel="noopener noreferrer">política de privacidade</a>.
+
+            </span>
+          </label>
+
+          <button type="submit" class="primary-button">
+            Criar conta
+          </button>
+
+          <div id="google-register"></div>
+
+          <p class="form-feedback" id="register-feedback" role="status"></p>
+        </form>
+
+        <div class="separator">
+          <span>ou</span>
+        </div>
+
+        <div id="google-login"></div>
+
+        <p class="signup-prompt">
+          Já possui uma conta?
+          <a href="index.html" class="text-link">Fazer login</a>
+        </p>
+
+        <p class="security-note">
+          Seus dados devem ser tratados com segurança e privacidade.
+        </p>
+
+      </div>
+
+      <footer class="page-footer">
+        <span>© 2026 ezEducation</span>
+        <span>Feito para aproximar.</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <footer style="
+  text-align: center;
+  padding: 20px;
+  background-color: #0B2242;
+  color: white;
+">
+    <nav aria-label="Páginas informativas" style="margin-bottom: 15px;">
+      <a href="ezEducation-paginas-informativas/sobre.html" style="color: #F7AC23;">Sobre</a> |
+      <a href="ezEducation-paginas-informativas/faq.html" style="color: #F7AC23;">FAQ</a> |
+      <a href="ezEducation-paginas-informativas/contato.html" style="color: #F7AC23;">Contato e ajuda</a> |
+      <a href="ezEducation-paginas-informativas/privacidade.html" style="color: #F7AC23;">Privacidade</a> |
+      <a href="ezEducation-paginas-informativas/termos.html" style="color: #F7AC23;">Termos de Uso</a>
+    </nav>
+
+    <p>Entre em contato com o EzEducation</p>
+
+    <a href="mailto:contato@example.invalid" style="color: #F7AC23; text-decoration: none;">
+      contato@example.invalid
+    </a>
+  </footer>
+
+  <script src="js/cadastro.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/google-login.js"></script>
+</body>
+
+</html>
